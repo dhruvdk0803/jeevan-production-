@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --charcoal: #222222;
+  --bone-white: #f5f2ec;
+  --terracotta: #c26e4a;
+  --sage: #a7b09e;
+  --soft-gold: #d1b075;
+
+  --background: var(--bone-white);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
+  --color-charcoal: var(--charcoal);
+  --color-bone-white: var(--bone-white);
+  --color-terracotta: var(--terracotta);
+  --color-sage: var(--sage);
+  --color-soft-gold: var(--soft-gold);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-playfair), serif;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--bone-white);
+}
+
+/* SplitText line masks */
+.split-line {
+  overflow: hidden;
+}
+
+/* Kinetic marquee */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 26s linear infinite;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Manifesto word-scrub */
+.m-word {
+  opacity: 0.14;
+  display: inline-block;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
