@@ -1,13 +1,19 @@
-import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Impact | Jeevan Productions",
-  description:
-    "Community stories, partnerships, and giving back, and how Jeevan Productions works to leave every community better than we found it.",
-};
+export const revalidate = 3600;
+
+export async function generateMetadata() {
+  return pageMetadata("/impact", {
+    title: "Impact",
+    description:
+      "Community stories, partnerships, and giving back, and how Jeevan Productions works to leave every community better than we found it.",
+  });
+}
 
 const events = [
   {
@@ -42,6 +48,12 @@ const partnerships = [
 export default function ImpactPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Impact", path: "/impact" },
+        ])}
+      />
       <Nav />
       <main className="flex-1 bg-bone-white">
         {/* Opening statement */}

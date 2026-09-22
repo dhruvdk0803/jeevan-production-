@@ -1,15 +1,29 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ServiceLockup } from "@/components/Logo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "About | Jeevan Productions | A Creative House",
+export const revalidate = 3600;
+
+export async function generateMetadata() {
+  return pageMetadata("/about", {
+    title: "About | A Creative House",
+    description:
+      "Jeevan means life. We are a creative house for media, marketing, and events, founded by Jeevan Dhaker, with over five decades of collective experience behind the team.",
+  });
+}
+
+const aboutPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Jeevan Productions",
   description:
-    "Jeevan means life. We are a creative house for media, marketing, and events, founded by Jeevan Dhaker, with over five decades of collective experience behind the team.",
+    "Jeevan means life. We are a creative house for media, marketing, and events, founded by Jeevan Dhaker.",
 };
 
 const experience = [
@@ -23,6 +37,13 @@ const experience = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <Nav />
       <main className="flex-1 bg-bone-white">
         <section className="mx-auto max-w-7xl px-6 pb-20 pt-36 lg:px-10 lg:pt-44">

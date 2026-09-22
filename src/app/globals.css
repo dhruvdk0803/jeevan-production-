@@ -78,3 +78,150 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
+/* Journal article body */
+.prose-jeevan {
+  max-width: 68ch;
+  color: var(--charcoal);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.prose-jeevan > * + * {
+  margin-top: 1.4em;
+}
+
+.prose-jeevan h2,
+.prose-jeevan h3,
+.prose-jeevan h4 {
+  font-family: var(--font-playfair), serif;
+  color: var(--charcoal);
+  line-height: 1.25;
+  margin-top: 1.9em;
+  margin-bottom: 0.5em;
+}
+
+.prose-jeevan h2 {
+  font-size: 1.9em;
+}
+
+.prose-jeevan h3 {
+  font-size: 1.45em;
+}
+
+.prose-jeevan h4 {
+  font-size: 1.15em;
+}
+
+.prose-jeevan p {
+  color: color-mix(in srgb, var(--charcoal) 82%, transparent);
+}
+
+.prose-jeevan a {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.prose-jeevan a:hover {
+  opacity: 0.75;
+}
+
+.prose-jeevan strong {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.prose-jeevan blockquote {
+  border-left: 2px solid var(--terracotta);
+  padding-left: 1.4em;
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--charcoal) 85%, transparent);
+}
+
+.prose-jeevan ul,
+.prose-jeevan ol {
+  padding-left: 1.4em;
+  color: color-mix(in srgb, var(--charcoal) 82%, transparent);
+}
+
+.prose-jeevan ul {
+  list-style: disc;
+}
+
+.prose-jeevan ol {
+  list-style: decimal;
+}
+
+.prose-jeevan li + li {
+  margin-top: 0.5em;
+}
+
+.prose-jeevan hr {
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--charcoal) 12%, transparent);
+  margin: 2.5em 0;
+}
+
+.prose-jeevan figure {
+  margin: 0;
+}
+
+.prose-jeevan img {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  display: block;
+}
+
+.prose-jeevan figcaption {
+  margin-top: 0.6em;
+  font-size: 0.8em;
+  text-align: center;
+  color: color-mix(in srgb, var(--charcoal) 55%, transparent);
+}
+
+.prose-jeevan code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--charcoal) 6%, transparent);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+}
+
+.prose-jeevan pre {
+  background: var(--charcoal);
+  color: var(--bone-white);
+  padding: 1.2em 1.4em;
+  border-radius: 0.9em;
+  overflow-x: auto;
+}
+
+.prose-jeevan pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-jeevan table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.prose-jeevan th,
+.prose-jeevan td {
+  border: 1px solid color-mix(in srgb, var(--charcoal) 14%, transparent);
+  padding: 0.6em 0.9em;
+  text-align: left;
+}
+
+.prose-jeevan th {
+  font-family: var(--font-playfair), serif;
+  background: color-mix(in srgb, var(--charcoal) 4%, transparent);
+}

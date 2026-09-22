@@ -1,18 +1,30 @@
-import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { CareersForm } from "@/components/CareersForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Careers | Jeevan Productions",
-  description:
-    "Join Jeevan Productions, a creative house for media, marketing, and events in San Diego, Los Angeles, and Kansas City. We'd love to hear from you.",
-};
+export const revalidate = 3600;
+
+export async function generateMetadata() {
+  return pageMetadata("/careers", {
+    title: "Careers",
+    description:
+      "Join Jeevan Productions, a creative house for media, marketing, and events in San Diego, Los Angeles, and Kansas City. We'd love to hear from you.",
+  });
+}
 
 export default function CareersPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/careers" },
+        ])}
+      />
       <Nav />
       <main className="flex-1 bg-bone-white">
         <section className="mx-auto max-w-7xl px-6 pb-16 pt-36 lg:px-10 lg:pt-44">

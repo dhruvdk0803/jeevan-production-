@@ -1,16 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Services | Jeevan Productions | Media, Marketing & Event Production",
-  description:
-    "Photography, videography, content creation, marketing strategy, website design, social media, and full event production in San Diego, Los Angeles, and Kansas City.",
-};
+export const revalidate = 3600;
+
+export async function generateMetadata() {
+  return pageMetadata("/services", {
+    title: "Services | Media, Marketing & Event Production",
+    description:
+      "Photography, videography, content creation, marketing strategy, website design, social media, and full event production in San Diego, Los Angeles, and Kansas City.",
+  });
+}
 
 const disciplines = [
   {
@@ -65,9 +71,39 @@ const process = [
   ["Deliver", "On time, polished, and measured against the goal we set together."],
 ];
 
+const offerCatalogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Media, Marketing & Event Production",
+  provider: { "@type": "Organization", name: "Jeevan Productions" },
+  areaServed: ["San Diego", "Los Angeles", "Kansas City"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: disciplines.flatMap((d) =>
+      d.services.map(([name, description]) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+          description,
+          category: d.name,
+        },
+      }))
+    ),
+  },
+};
+
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={offerCatalogJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
       <Nav />
       <main className="flex-1 bg-bone-white">
         <section className="mx-auto max-w-7xl px-6 pb-20 pt-36 lg:px-10 lg:pt-44">

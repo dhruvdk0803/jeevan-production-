@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MeshGradient } from "./MeshGradient";
+import { Pause, Play } from "@phosphor-icons/react";
 import { Magnetic } from "./motion/Magnetic";
 import { hasPreloaded } from "./motion/Preloader";
 
@@ -14,6 +14,27 @@ const WORDS = ["stories", "brands", "experiences"];
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // Mirrors the <video> element's own play/pause events.
+  const [playing, setPlaying] = useState(true);
+
+  // Respect reduced motion: hold on the poster frame instead of autoplaying.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -79,6 +100,18 @@ export function Hero() {
         repeat: -1,
       });
 
+      // Video settles back slightly as the hero leaves
+      gsap.to(".hero-video", {
+        scale: 1.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
       // Type drifts up as the hero leaves
       gsap.to(".hero-stage", {
         yPercent: -10,
@@ -99,16 +132,40 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative min-h-[100dvh] overflow-hidden bg-bone-white"
+      className="relative min-h-[100dvh] overflow-hidden bg-charcoal"
     >
-      <MeshGradient />
+      <video
+        ref={videoRef}
+        className="hero-video absolute inset-0 h-full w-full origin-center object-cover"
+        poster="/video/hero-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/video/hero-1080.mp4" type="video/mp4" />
+      </video>
+      {/* Warm scrim keeps the type legible over any frame */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(34,34,34,0.82)_0%,rgba(34,34,34,0.35)_45%,rgba(34,34,34,0.45)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,rgba(194,110,74,0.22),transparent_60%)] mix-blend-multiply"
+      />
 
       <div className="hero-stage relative z-10 mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-center px-6 pb-28 pt-24 lg:px-10">
-        <p className="hero-meta text-[11px] font-medium uppercase tracking-[0.26em] text-charcoal/60 opacity-0">
+        <p className="hero-meta text-[11px] font-medium uppercase tracking-[0.26em] text-bone-white/75 opacity-0">
           Jeevan Productions, a creative house
         </p>
 
-        <h1 className="mt-6 font-serif tracking-tight text-charcoal">
+        <h1 className="mt-6 font-serif tracking-tight text-bone-white">
           <span className="hero-line block overflow-hidden text-[15vw] leading-[1.02] sm:text-[11.5vw] lg:text-[9rem]">
             {"We make".split("").map((c, i) => (
               <span key={i} className="inline-block whitespace-pre">
@@ -121,7 +178,7 @@ export function Hero() {
               <span
                 key={word}
                 data-word
-                className={`absolute left-0 top-0 italic text-terracotta ${
+                className={`absolute left-0 top-0 italic text-[#e08a63] ${
                   wi === 0 ? "" : "invisible"
                 }`}
               >
@@ -130,14 +187,14 @@ export function Hero() {
                     {c}
                   </span>
                 ))}
-                <span className="inline-block text-charcoal">.</span>
+                <span className="inline-block text-bone-white">.</span>
               </span>
             ))}
           </span>
         </h1>
 
         <div className="mt-12 flex flex-col gap-9 sm:flex-row sm:items-end sm:justify-between">
-          <p className="hero-meta max-w-xs text-[15px] leading-relaxed text-charcoal/70 opacity-0">
+          <p className="hero-meta max-w-xs text-[15px] leading-relaxed text-bone-white/80 opacity-0">
             Media, marketing, and events that bring people together. San
             Diego, Los Angeles, Kansas City.
           </p>
@@ -153,7 +210,7 @@ export function Hero() {
             </Magnetic>
             <a
               href="#work"
-              className="group text-[13px] font-medium uppercase tracking-[0.14em] text-charcoal/70 transition-colors hover:text-terracotta"
+              className="group text-[13px] font-medium uppercase tracking-[0.14em] text-bone-white/85 transition-colors hover:text-[#e08a63]"
             >
               See the work
               <span className="ml-2 inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">
@@ -173,16 +230,25 @@ export function Hero() {
               d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
             />
           </defs>
-          <text className="fill-charcoal/60 text-[8.2px] uppercase tracking-[0.32em]">
+          <text className="fill-bone-white/70 text-[8.2px] uppercase tracking-[0.32em]">
             <textPath href="#ringPath">
-              Media · Marketing · Events · Jeevan ·
+              Media · Marketing · Events · Jeevan Productions ·
             </textPath>
           </text>
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center font-serif text-lg text-terracotta">
+        <span className="absolute inset-0 flex items-center justify-center font-serif text-lg text-bone-white">
           JP
         </span>
       </div>
+
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={playing ? "Pause background video" : "Play background video"}
+        className="absolute bottom-8 left-6 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-bone-white/30 text-bone-white/80 backdrop-blur-sm transition-colors hover:border-bone-white/70 hover:text-bone-white lg:left-10"
+      >
+        {playing ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
+      </button>
     </section>
   );
 }

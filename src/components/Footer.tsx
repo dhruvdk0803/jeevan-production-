@@ -15,6 +15,7 @@ const pages = [
   { href: "/about", label: "About" },
   { href: "/impact", label: "Impact" },
   { href: "/impact#events", label: "Social Hours" },
+  { href: "/blog", label: "Journal" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];

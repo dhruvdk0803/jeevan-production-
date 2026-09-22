@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Drawer } from "vaul";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
@@ -15,12 +16,15 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/impact", label: "Impact" },
+  { href: "/blog", label: "Journal" },
   { href: "/careers", label: "Careers" },
 ];
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Home opens on a dark video hero: use light type until the bar turns solid.
+  const light = usePathname() === "/" && !scrolled;
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
@@ -42,8 +46,12 @@ export function Nav() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
         <Link href="/" className="flex items-center gap-3">
-          <Mark />
-          <span className="hidden font-serif text-sm tracking-[0.14em] text-charcoal sm:inline">
+          <Mark tone={light ? "light" : "dark"} className={light ? "text-bone-white" : ""} />
+          <span
+            className={`font-serif text-[13px] tracking-[0.12em] transition-colors duration-500 sm:text-sm sm:tracking-[0.14em] ${
+              light ? "text-bone-white" : "text-charcoal"
+            }`}
+          >
             JEEVAN PRODUCTIONS
           </span>
         </Link>
@@ -53,7 +61,9 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className="group relative text-[12.5px] font-medium uppercase tracking-[0.12em] text-charcoal"
+              className={`group relative text-[12.5px] font-medium uppercase tracking-[0.12em] transition-colors duration-500 ${
+                light ? "text-bone-white" : "text-charcoal"
+              }`}
             >
               {l.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-terracotta transition-all duration-300 ease-out group-hover:w-full" />
@@ -76,7 +86,9 @@ export function Nav() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"
-          className="text-charcoal lg:hidden"
+          className={`transition-colors duration-500 lg:hidden ${
+            light ? "text-bone-white" : "text-charcoal"
+          }`}
         >
           <List size={24} weight="light" />
         </button>
